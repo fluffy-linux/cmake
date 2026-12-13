@@ -467,7 +467,7 @@ function(_GNUInstallDirs_LIBDIR_get_default out_var install_prefix)
       # This host system uses a 'lib64' directory for 64-bit architectures.
       # See https://gitlab.com/x86-psABIs/x86-64-ABI
       if("${CMAKE_SIZEOF_VOID_P}" EQUAL "8")
-        set(${out_var} "lib64")
+        set(${out_var} "lib")
       endif()
     endif()
   endif()
