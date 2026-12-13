@@ -431,11 +431,11 @@ public:
 
   static std::vector<std::string> SplitEnvPath(cm::string_view in);
 
-  /** Append ELEM, one directory of a search list, to PATHS.  Where
-      glob() takes search lists (GLOB_PATHS: Fluffy's glibc), an element
-      with a '*' (/sw/*/bin) is every directory it matches, in the order
-      execvp searches them, and nothing when it matches none; any other
-      element is taken as written.  */
+  // Append ELEM, one directory of a search list, to PATHS.  Where glob()
+  // takes search lists (GLOB_PATHS: Fluffy's glibc), an element with a
+  // '*' (/sw/*/bin) is every directory it matches, in the order execvp
+  // searches them, and nothing when it matches none; any other element
+  // is taken as written.
   static void AppendSearchPathElement(std::vector<std::string>& paths,
                                       cm::string_view elem);
   static std::vector<std::string> SplitEnvPathNormalized(cm::string_view in);
