@@ -38,6 +38,10 @@ unset(_cmake_running_in_build_tree)
 list(APPEND CMAKE_SYSTEM_PREFIX_PATH
   # Standard
   /usr/local /usr /
+  # Fluffy's packages, each its own prefix (/sw/<package>): every
+  # directory the pattern matches, where search paths take patterns
+  # (glob's GLOB_PATHS).
+  "/sw/*"
   )
 if(_CMAKE_INSTALL_DIR)
   list(APPEND CMAKE_SYSTEM_PREFIX_PATH

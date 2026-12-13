@@ -2051,15 +2051,8 @@ std::vector<std::string> cmSystemTools::GetEnvPathNormalized(
   return result;
 }
 
-namespace {
-// AppendEnvPathElement PATHS ELEM: ELEM, one element of a search list
-// (PATH), appended to PATHS.  Where glob() takes search lists
-// (GLOB_PATHS: Fluffy's glibc), an element with a '*' (/sw/*/bin) names
-// every directory it matches, in the order execvp searches them, and
-// one that matches none names nothing; any other element is taken as
-// written.
-void AppendEnvPathElement(std::vector<std::string>& paths,
-                          cm::string_view elem)
+void cmSystemTools::AppendSearchPathElement(std::vector<std::string>& paths,
+                                            cm::string_view elem)
 {
 #ifdef GLOB_PATHS
   if (elem.find('*') != cm::string_view::npos) {
@@ -2075,7 +2068,6 @@ void AppendEnvPathElement(std::vector<std::string>& paths,
   }
 #endif
   paths.emplace_back(elem);
-}
 }
 
 std::vector<std::string> cmSystemTools::SplitEnvPath(cm::string_view in)
@@ -2094,10 +2086,10 @@ std::vector<std::string> cmSystemTools::SplitEnvPath(cm::string_view in)
     }
     e = in.find_first_of(sep, b);
     if (e == cm::string_view::npos) {
-      AppendEnvPathElement(paths, in.substr(b));
+      cmSystemTools::AppendSearchPathElement(paths, in.substr(b));
       break;
     }
-    AppendEnvPathElement(paths, in.substr(b, e - b));
+    cmSystemTools::AppendSearchPathElement(paths, in.substr(b, e - b));
   }
   return paths;
 }

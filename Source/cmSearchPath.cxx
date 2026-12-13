@@ -228,9 +228,16 @@ void cmSearchPath::AddPathInternal(std::string const& path,
     return;
   }
 
-  // Insert the path if has not already been emitted.
-  PathWithPrefix pathWithPrefix{ path, prefix };
-  if (this->FC->SearchPathsEmitted.insert(pathWithPrefix).second) {
-    this->Paths.emplace_back(std::move(pathWithPrefix));
+  // A path with a '*' (a prefix /sw/*, and so /sw/*/include) is every
+  // directory it matches (cmSystemTools::AppendSearchPathElement), each
+  // inserted as a path of its own.
+  std::vector<std::string> paths;
+  cmSystemTools::AppendSearchPathElement(paths, path);
+  for (std::string& p : paths) {
+    // Insert the path if has not already been emitted.
+    PathWithPrefix pathWithPrefix{ std::move(p), prefix };
+    if (this->FC->SearchPathsEmitted.insert(pathWithPrefix).second) {
+      this->Paths.emplace_back(std::move(pathWithPrefix));
+    }
   }
 }

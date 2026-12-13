@@ -15,6 +15,11 @@ run_cmake(VALIDATOR-undefined-function)
 run_cmake(VALIDATOR-specify-macro)
 run_cmake(VALIDATOR)
 
+# Wildcard prefixes, where glob() takes search lists (GLOB_PATHS).
+if(CMake_TEST_GLOB_PATHS)
+  run_cmake(WildcardPrefix)
+endif()
+
 if(CMAKE_HOST_WIN32 AND MINGW)
   run_cmake(MSYSTEM_PREFIX)
 endif()

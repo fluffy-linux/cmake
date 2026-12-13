@@ -800,20 +800,21 @@ add_RunCMake_test(file-RPATH
 )
 add_RunCMake_test(file-STRINGS)
 add_RunCMake_test(find_file -DMINGW=${MINGW})
-add_RunCMake_test(find_library -DMINGW=${MINGW} -DCYGWIN=${CYGWIN} -DMSYS=${MSYS} -DMSVC=${MSVC})
-add_RunCMake_test(find_package -DMINGW=${MINGW} -DMSYS=${MSYS}
-  -DCMake_TEST_FILESYSTEM_CASE=${CMake_TEST_FILESYSTEM_CASE})
-add_RunCMake_test(find_package-CPS)
-add_RunCMake_test(find_path -DMINGW=${MINGW})
 if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Windows|CYGWIN|MSYS)$")
-  # glob()'s search lists (GLOB_PATHS: Fluffy's glibc), which CMake's PATH
-  # splitting takes when <glob.h> has them.
+  # glob()'s search lists (GLOB_PATHS: Fluffy's glibc), which CMake's search
+  # paths take when <glob.h> has them.
   # (A GNU extension: <glob.h> has it with _GNU_SOURCE.)
   include(CheckSymbolExists)
   set(CMAKE_REQUIRED_DEFINITIONS -D_GNU_SOURCE)
   check_symbol_exists(GLOB_PATHS "glob.h" CMake_TEST_GLOB_PATHS)
   unset(CMAKE_REQUIRED_DEFINITIONS)
 endif()
+add_RunCMake_test(find_library -DMINGW=${MINGW} -DCYGWIN=${CYGWIN} -DMSYS=${MSYS} -DMSVC=${MSVC})
+add_RunCMake_test(find_package -DMINGW=${MINGW} -DMSYS=${MSYS}
+  -DCMake_TEST_FILESYSTEM_CASE=${CMake_TEST_FILESYSTEM_CASE})
+add_RunCMake_test(find_package-CPS)
+add_RunCMake_test(find_path -DMINGW=${MINGW}
+  -DCMake_TEST_GLOB_PATHS=${CMake_TEST_GLOB_PATHS})
 add_RunCMake_test(find_program -DCMAKE_SYSTEM_NAME=${CMAKE_SYSTEM_NAME}
   -DCMake_TEST_GLOB_PATHS=${CMake_TEST_GLOB_PATHS})
 add_RunCMake_test(foreach)
