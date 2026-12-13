@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 echo '@(#)PROGRAM:ld  PROJECT:dyld-1022.1
 BUILD 13:21:42 Nov 10 2023
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 # This is a replacement for pkg-config that compares the string passed
 # to the --exists argument with the PKG_CONFIG_PATH environment variable

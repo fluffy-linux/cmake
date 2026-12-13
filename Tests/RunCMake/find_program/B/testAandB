@@ -1,1 +1,1 @@
-#!/bin/sh
+#!/sw/bash/bin/sh

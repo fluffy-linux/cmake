@@ -1,3 +1,3 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 #Testing NO_SOURCE_PERMISSIONS option of configure_file.

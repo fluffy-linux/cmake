@@ -1,3 +1,3 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 exit 125
