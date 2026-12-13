@@ -4,6 +4,7 @@
 set(ENV_PATH "$ENV{PATH}")
 set(ENV{PATH} "${CMAKE_CURRENT_SOURCE_DIR}/Wild/*/bin:${CMAKE_CURRENT_SOURCE_DIR}/Wild/*/none:${CMAKE_CURRENT_SOURCE_DIR}/B")
 foreach(name IN ITEMS testWild testWild2 testB testWildNone)
+  unset(PROG)
   find_program(PROG NAMES ${name} NO_CACHE)
   message(STATUS "PROG='${PROG}'")
 endforeach()

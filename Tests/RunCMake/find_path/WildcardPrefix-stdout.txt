@@ -1,4 +1,4 @@
--- HDR='[^']*/Tests/RunCMake/find_path/Wild/p1/include'
--- HDR='[^']*/Tests/RunCMake/find_path/Wild/p2/include'
+-- HDR='[^']*/Tests/RunCMake/find_path/Wild/p1/include/'
+-- HDR='[^']*/Tests/RunCMake/find_path/Wild/p2/include/'
 -- HDR='HDR-NOTFOUND'
 -- WildPkg_DIR='[^']*/Tests/RunCMake/find_path/Wild/p2/lib/cmake/WildPkg'
