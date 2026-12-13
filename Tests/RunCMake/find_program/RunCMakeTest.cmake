@@ -17,6 +17,11 @@ run_cmake(VALIDATOR-undefined-function)
 run_cmake(VALIDATOR-specify-macro)
 run_cmake(VALIDATOR)
 
+# Wildcard PATH elements, where glob() takes search lists (GLOB_PATHS).
+if(CMake_TEST_GLOB_PATHS)
+  run_cmake(EnvWildcard)
+endif()
+
 if(CMAKE_SYSTEM_NAME MATCHES "^(Windows|CYGWIN|MSYS)$")
   run_cmake(WindowsCom)
   run_cmake(WindowsExe)

@@ -34,6 +34,10 @@
 #  include <unordered_map>
 #endif
 
+#ifndef _WIN32
+#  include <glob.h>
+#endif
+
 #include <cm/optional>
 #include <cmext/algorithm>
 #include <cmext/string_view>
@@ -2047,6 +2051,33 @@ std::vector<std::string> cmSystemTools::GetEnvPathNormalized(
   return result;
 }
 
+namespace {
+// AppendEnvPathElement PATHS ELEM: ELEM, one element of a search list
+// (PATH), appended to PATHS.  Where glob() takes search lists
+// (GLOB_PATHS: Fluffy's glibc), an element with a '*' (/sw/*/bin) names
+// every directory it matches, in the order execvp searches them, and
+// one that matches none names nothing; any other element is taken as
+// written.
+void AppendEnvPathElement(std::vector<std::string>& paths,
+                          cm::string_view elem)
+{
+#ifdef GLOB_PATHS
+  if (elem.find('*') != cm::string_view::npos) {
+    std::string const pattern(elem);
+    glob_t g;
+    if (glob(pattern.c_str(), GLOB_PATHS | GLOB_ONLYDIR, nullptr, &g) == 0) {
+      for (size_t i = 0; i < g.gl_pathc; ++i) {
+        paths.emplace_back(g.gl_pathv[i]);
+      }
+    }
+    globfree(&g);
+    return;
+  }
+#endif
+  paths.emplace_back(elem);
+}
+}
+
 std::vector<std::string> cmSystemTools::SplitEnvPath(cm::string_view in)
 {
 #if defined(_WIN32) && !defined(__CYGWIN__)
@@ -2063,10 +2094,10 @@ std::vector<std::string> cmSystemTools::SplitEnvPath(cm::string_view in)
     }
     e = in.find_first_of(sep, b);
     if (e == cm::string_view::npos) {
-      paths.emplace_back(in.substr(b));
+      AppendEnvPathElement(paths, in.substr(b));
       break;
     }
-    paths.emplace_back(in.substr(b, e - b));
+    AppendEnvPathElement(paths, in.substr(b, e - b));
   }
   return paths;
 }

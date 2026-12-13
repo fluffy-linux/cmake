@@ -77,6 +77,7 @@
 // support for realpath call
 #ifndef _WIN32
 #  include <climits>
+#  include <glob.h>
 #  include <pwd.h>
 #  include <sys/ioctl.h>
 #  include <sys/time.h>
@@ -630,7 +631,25 @@ void SystemTools::GetPath(std::vector<std::string>& path, char const* env)
   while (!done) {
     std::string::size_type endpos = pathEnv.find(pathSep, start);
     if (endpos != std::string::npos) {
-      path.push_back(pathEnv.substr(start, endpos - start));
+      std::string elem = pathEnv.substr(start, endpos - start);
+#ifdef GLOB_PATHS
+      // Where glob() takes search lists (GLOB_PATHS: Fluffy's glibc), an
+      // element with a '*' (/sw/*/bin) names every directory it
+      // matches, in the order execvp searches them, and one that matches
+      // none names nothing; any other element is taken as written.
+      if (elem.find('*') != std::string::npos) {
+        glob_t g;
+        if (glob(elem.c_str(), GLOB_PATHS | GLOB_ONLYDIR, nullptr, &g) == 0) {
+          for (size_t i = 0; i < g.gl_pathc; ++i) {
+            path.emplace_back(g.gl_pathv[i]);
+          }
+        }
+        globfree(&g);
+        start = endpos + 1;
+        continue;
+      }
+#endif
+      path.push_back(std::move(elem));
       start = endpos + 1;
     } else {
       done = true;

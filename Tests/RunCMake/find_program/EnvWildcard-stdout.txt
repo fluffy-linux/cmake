@@ -1,0 +1,7 @@
+-- PROG='[^']*/Tests/RunCMake/find_program/Wild/p1/bin/testWild'
+-- PROG='[^']*/Tests/RunCMake/find_program/Wild/p2/bin/testWild2'
+-- PROG='[^']*/Tests/RunCMake/find_program/B/testB'
+-- PROG='PROG-NOTFOUND'
+-- PROGRAM='[^']*/Tests/RunCMake/find_program/Wild/p1/bin/testWild'
+-- PROGRAM='[^']*/Tests/RunCMake/find_program/Wild/p2/bin/testWild2'
+-- PROGRAM='[^']*/Tests/RunCMake/find_program/B/testB'
