@@ -16,6 +16,10 @@
 #include "cmUVProcessChain.h"
 #include "cmUVStream.h"
 
+#ifndef _WIN32
+#  include <glob.h>
+#endif
+
 cmLDConfigLDConfigTool::cmLDConfigLDConfigTool(
   cmRuntimeDependencyArchive* archive)
   : cmLDConfigTool(archive)
@@ -30,8 +34,17 @@ bool cmLDConfigLDConfigTool::GetLDConfigPaths(std::vector<std::string>& paths)
     ldConfigPath = cmSystemTools::FindProgram(
       "ldconfig", { "/sbin", "/usr/sbin", "/usr/local/sbin" });
     if (ldConfigPath.empty()) {
+#ifdef GLOB_PATHS
+      // Fluffy's glibc has no ldconfig and no ld.so.cache: its loader
+      // searches every package's lib directory, /sw/*/lib (glibc's
+      // user-defined-trusted-dirs), which are the paths ldconfig would
+      // print.
+      cmSystemTools::AppendSearchPathElement(paths, "/sw/*/lib");
+      return true;
+#else
       this->Archive->SetError("Could not find ldconfig");
       return false;
+#endif
     }
   }
 
