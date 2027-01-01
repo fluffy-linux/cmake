@@ -3108,6 +3108,15 @@ void cmSystemTools::FindCMakeResources(char const* argv0)
   if (!found) {
     FindCMakeResourcesInBuildTree(exe_dir);
   }
+  // ccmake may be installed in a directory of its own.  Then the resources
+  // and the other tools are those of the cmake in PATH, of this version.
+  if (!found && !cmSystemToolsCMakeInBuildTree) {
+    std::string const cmake_dir =
+      cmSystemTools::GetFilenamePath(cmSystemTools::FindProgram("cmake"));
+    if (FindCMakeResourcesInInstallTree(cmake_dir)) {
+      exe_dir = cmake_dir;
+    }
+  }
   cmSystemToolsCMakeCommand =
     cmStrCat(exe_dir, "/cmake", cmSystemTools::GetExecutableExtension());
 #endif

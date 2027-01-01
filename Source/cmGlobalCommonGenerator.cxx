@@ -115,6 +115,10 @@ std::string cmGlobalCommonGenerator::GetEditCacheCommand() const
       !editCacheCommand.empty()) {
     if (this->SupportsDirectConsole() && editCacheCommand.empty()) {
       editCacheCommand = cmSystemTools::GetCMakeCursesCommand();
+      if (editCacheCommand.empty()) {
+        // It may be installed in a directory of its own.
+        editCacheCommand = cmSystemTools::FindProgram("ccmake");
+      }
     }
     if (editCacheCommand.empty()) {
       editCacheCommand = cmSystemTools::GetCMakeGUICommand();
